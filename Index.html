@@ -1,0 +1,166 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026屁屁家族旅行</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* 版面：手機單欄旅遊手帳 */
+:root{--navy:#23406B;--red:#D9482F;--yellow:#F2B441;--pink:#E58FA6;--green:#2F7D6B;--blue:#7FB9D6;--bg:#EEF4F3;--card:#fff;--ink:#1f2d45;--sub:#53627a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:560px;margin:auto;padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--navy);line-height:1.4;margin:0}h1{font-size:28px;font-weight:900;text-align:center}h2{font-size:21px;margin:22px 0 10px}h3{font-size:17px}
+p{margin:4px 0}.sub{color:var(--sub)}.c{text-align:center}
+.card{background:var(--card);border:1.5px solid var(--navy);border-radius:16px;padding:14px;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:0 9px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);margin-right:5px}
+.tag.must{background:var(--red);border-color:var(--red);color:#fff}.tag.demo{border-style:dashed;color:var(--sub)}
+button,input,select,.btn{font:inherit;color:var(--ink);border:1.5px solid var(--navy);border-radius:12px;background:#fff;min-height:44px;padding:6px 12px;max-width:100%}
+button,.btn{cursor:pointer;font-weight:700;color:var(--navy)}.btn{display:inline-flex;align-items:center;text-decoration:none;justify-content:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.on{background:var(--navy)!important;color:#fff!important}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}nav button{min-height:64px;border-radius:16px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{display:block;width:100%;height:auto;border:1.5px solid var(--navy);border-radius:16px;background:#DCEEF5;margin-top:10px}
+.count{background:var(--navy);color:#fff;text-align:center}.count b{display:block;font-size:30px;color:var(--yellow);font-variant-numeric:tabular-nums;line-height:1.4}
+.pass{padding:0;overflow:hidden}.pass header{background:var(--navy);color:#fff;padding:8px 14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.pass .body{padding:12px 14px}.route{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.route>div:last-child{text-align:right}
+.big{font-size:30px;font-weight:900;color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums}.perf{border-top:2px dashed var(--navy);margin:10px 0}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.days button{padding:6px 2px;line-height:1.35;font-size:13px;min-width:0}.days b{display:block;font-size:18px}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 0}
+.sticky .card{margin:0;padding:8px 12px;font-size:16px;max-height:55vh;overflow:auto}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ev.sight{background:#DDEFF7}.ev.food{background:#FDEFCB}.ev.shop{background:#FBE1E8}.ev.move{background:#F4F5F6}
+.ev .time{font-weight:900;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums}
+.ev.done{opacity:.6}.ev.done h3{text-decoration:line-through}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.way{margin:0 0 0 18px;border-left:3px dashed var(--navy);padding:4px 0 4px 14px;font-size:16px;color:var(--sub)}
+.pop{animation:pop .5s cubic-bezier(.3,1.4,.6,1) backwards}@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input[type=text],.row input[type=number]{flex:1;min-width:0;width:80px}
+.item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dbe3ea;padding:4px 0}.item label{flex:1;display:flex;gap:10px;align-items:center;min-height:44px;min-width:0}
+.item input{width:22px;height:22px;min-height:0;accent-color:var(--green);flex:none}.item.done span{text-decoration:line-through;color:var(--sub)}
+progress{width:100%;height:14px;accent-color:var(--green)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0}dt{color:var(--sub)}dd{margin:0;user-select:text}
+.back{display:block;width:100%;margin-top:22px;min-height:52px}
+.lan{transform-box:fill-box;transform-origin:top center;animation:sway 3.6s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(8px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-12px)}}
+.wave{animation:wave 4s ease-in-out infinite alternate}@keyframes wave{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<main>
+<h1 id="top">2026屁屁家族旅行</h1>
+<p class="c sub">新加坡 4 天 3 夜｜12/5（六）～12/8（二）</p>
+<svg class="hero" viewBox="0 0 360 220" role="img" aria-label="新加坡河岸、彩色店屋、熟食攤與蘭花插畫">
+<circle cx="316" cy="34" r="18" fill="#F2B441"/>
+<g fill="none" stroke="#23406B" stroke-width="2"><circle cx="262" cy="78" r="36"/><path d="M262 42v72M226 78h72M237 53l50 50M287 53l-50 50M262 78l-20 62M262 78l20 62"/></g>
+<g stroke="#23406B" stroke-width="1.5"><path d="M12 142V88l22-16 22 16v54z" fill="#E58FA6"/><path d="M56 142V82l22-16 22 16v60z" fill="#F2B441"/><path d="M100 142V90l22-16 22 16v52z" fill="#7FB9D6"/>
+<g fill="#fff"><path d="M22 96h9v16h-9zM38 96h9v16h-9zM66 92h9v16h-9zM82 92h9v16h-9zM110 98h9v16h-9zM126 98h9v16h-9z"/></g></g>
+<path d="M334 142c-2-24 0-42 6-56" stroke="#23406B" stroke-width="5" fill="none"/><path d="M340 86q-24-10-34 8q18-8 34-8q-12-24-34-16q22 2 34 16q6-24 20-22q-14 6-20 22q14-8 20 6q-8-8-20-6" fill="#2F7D6B"/>
+<g stroke="#23406B" stroke-width="1.5"><path d="M156 114h84v32h-84z" fill="#fff"/><path d="M148 114l10-18h80l10 18z" fill="#D9482F"/><path d="M156 132h84" /></g>
+<path d="M174 130q10 12 22 0z" fill="#23406B"/>
+<g stroke="#7FB9D6" stroke-width="3" fill="none" stroke-linecap="round"><path class="steam" d="M180 126q-6-6 0-12"/><path class="steam" style="animation-delay:1s" d="M190 126q6-6 0-12"/></g>
+<g fill="#D9482F" stroke="#23406B"><g class="lan"><path d="M164 114v5"/><ellipse cx="164" cy="125" rx="6" ry="7"/></g><g class="lan" style="animation-delay:.7s"><path d="M214 114v5"/><ellipse cx="214" cy="125" rx="6" ry="7"/></g><g class="lan" style="animation-delay:1.4s"><path d="M232 114v5"/><ellipse cx="232" cy="125" rx="6" ry="7"/></g></g>
+<path d="M0 142h360v78H0z" fill="#7FB9D6"/><path d="M0 142h360" stroke="#23406B" stroke-width="2"/>
+<g class="wave" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M30 164q12-7 24 0t24 0M170 178q12-7 24 0t24 0M262 160q12-7 24 0t24 0M80 198q12-7 24 0t24 0"/></g>
+<path d="M214 192h74l-12 16h-50z" fill="#D9482F" stroke="#23406B" stroke-width="1.5"/><path d="M232 192v-12h36v12" fill="#F2B441" stroke="#23406B" stroke-width="1.5"/>
+<g fill="#E58FA6" stroke="#23406B"><g transform="translate(26 202)"><circle cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="5" cy="8" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="-9" cy="-2" r="7"/><circle r="4" fill="#F2B441"/></g></g>
+</svg>
+<nav id="nav" aria-label="主選單"></nav>
+<section id="view"></section>
+</main>
+<script>
+/* ===== 資料區：之後要改航班、住宿、行程，只改這一段 ===== */
+const FLIGHTS=[
+{dir:"去程",date:"12/5（六）",no:"JX771",al:"星宇航空 STARLUX",a:["TPE","桃園機場","第二航廈","08:25"],b:["SIN","樟宜機場","第二航廈","13:25"],dur:"5 小時"},
+{dir:"回程",date:"12/8（二）",no:"JX772",al:"星宇航空 STARLUX",a:["SIN","樟宜機場","第二航廈","14:45"],b:["TPE","桃園機場","第二航廈","19:25"],dur:"4 小時 40 分"}];
+const HOTELS={
+v:{name:"Village Hotel Sentosa",addr:"10 Artillery Avenue, Sentosa, Singapore 099951",st:"聖淘沙捷運 Imbiah 站",walk:"步行約 5 分鐘（範例）",io:"12/5 15:00 入住／12/6 11:00 退房",no:"SG-DEMO-001（範例）"},
+o:{name:"voco Orchard Singapore",addr:"581 Orchard Road, Singapore 238883",st:"MRT Orchard Boulevard／Orchard 站",walk:"步行約 5～8 分鐘（範例）",io:"12/6 12:00 入住／12/8 10:00 退房",no:"SG-DEMO-002（範例）"}};
+/* 活動：[時間, 類型(sight/food/shop/move), 名稱, 說明, 地圖關鍵字, 必去, 到下一站的交通] */
+const DAYS=[
+{d:"12/5",w:"六",h:"v",wx:["⛅",31,25,60,"透氣短袖、防曬、涼鞋，包包放摺疊傘"],ev:[
+["04:30","move","機場接送出發","前往桃園機場。護照、入境卡、行動電源隨身。","桃園國際機場第二航廈",0,"🚐 接送車｜住家 → 桃園機場 T2"],
+["08:25","move","JX771 起飛","桃園 T2 → 樟宜 T2。","Taoyuan International Airport Terminal 2",0,"✈️ 飛行約 5 小時"],
+["13:25","move","抵達樟宜機場","入境、領行李。","Changi Airport Terminal 2",0,"🚕 Grab｜樟宜 T2 → Village Hotel Sentosa｜約 35 分（14:30 上車）"],
+["15:00","move","Check in Village Hotel Sentosa","放行李、稍微休息。","Village Hotel Sentosa",0,"🚶 步行至 Imbiah 站（約 5 分）→ 🚝 聖淘沙捷運往南：Imbiah → Beach（約 3 分）→ 🚶 步行 10 分。到 Tanjong 海灘可能更久，可改搭島上接駁車"],
+["17:00","sight","Tanjong Beach","預計停留 1.5～2 小時。海灘俱樂部沒位置就沿海邊散步。","Tanjong Beach Sentosa",1,"🚝 Beach 站 → Resorts World 站（約 10 分），或到 VivoCity（約 15 分）"],
+["19:00","food","晚餐：名勝世界或 VivoCity","料理：多國料理、美食街\n招牌：肉骨茶、海南雞飯\n預算：每人約 S$15～35（範例）\n訂位：美食街免訂位，熱門餐廳建議先訂","VivoCity Singapore",0]],
+rain:{"17:00":["17:00","sight","雨備：名勝世界室內景點","水族館或賭場外圍商場，預計停留 2 小時。請先查營業時間與門票。","Resorts World Sentosa",0,"🚶 名勝世界內步行約 300 公尺、5 分鐘"]}},
+{d:"12/6",w:"日",h:"o",wx:["🌦️",31,25,70,"輕薄衣物、薄外套（室內冷氣強）、帶傘"],ev:[
+["09:00","food","飯店早餐＋園區散步","料理：飯店自助早餐\n招牌：咖椰吐司、熱食區（範例）\n預算：依房型是否含早\n訂位：不需要","Village Hotel Sentosa",0,"🚕 11:00 退房後 Grab｜聖淘沙 → voco Orchard｜約 17 分"],
+["12:00","move","Check in voco Orchard","太早到可先寄放行李。","voco Orchard Singapore",0,"🚇 MRT 棕色 TEL 線往南：Orchard Boulevard → Maxwell（約 15 分）｜步行 8 分到車站、3 分到熟食中心"],
+["12:30","food","麥士威熟食中心 午餐","料理：熟食小販\n招牌：天天海南雞飯、魚片米粉、蔗汁\n預算：每人 S$8～15\n訂位：不可訂位，用紙巾佔位文化","Maxwell Food Centre",1,"🚕 Grab 約 10 分｜或 🚇 Tanjong Pagar → Raffles Place（約 5 分）＋步行 8 分"],
+["14:00","sight","魚尾獅公園拍照","預計停留 45 分鐘。下午很曬，記得補水。","Merlion Park",1,"🚕 Grab｜Merlion Park → 濱海灣花園｜約 10 分"],
+["15:00","sight","濱海灣花園","預計停留 4 小時。花穹、雲霧林需購票。","Gardens by the Bay",1,"🚶 前往超級樹園區 約 400 公尺、6 分鐘"],
+["19:45","sight","超級樹燈光秀","Garden Rhapsody，約 15 分鐘。時間請當天再確認。","Supertree Grove",1,"🚶 經天橋到金沙購物商場 約 700 公尺、12 分鐘"],
+["20:00","food","金沙購物商場 晚餐","料理：美食街、餐廳\n招牌：叻沙、肉骨茶\n預算：每人 S$15～40（範例）\n訂位：想在 21:00 前吃完，建議選美食街","The Shoppes at Marina Bay Sands",0,"🚶 商場 → 水岸平台 約 200 公尺、3 分鐘"],
+["21:00","sight","金沙水舞秀 Spectra","約 15 分鐘。看完搭 Grab 或地鐵回飯店。","Spectra Marina Bay Sands",1]],
+rain:{"14:00":["14:00","shop","雨備：金沙購物商場","推薦：伴手禮、品牌選物\n退稅：同店消費滿 S$100 可詢問 eTRS\n營業：約 10:30～23:00（請再確認）","The Shoppes at Marina Bay Sands",0,"🚇 Bayfront → 濱海灣花園（地下通道步行約 10 分）"],"15:00":["15:00","sight","雨備：花穹＋雲霧林冷室","室內，預計停留 3 小時。","Cloud Forest Gardens by the Bay",1,"🚶 前往超級樹園區（雨大可能取消表演）約 6 分鐘"]}},
+{d:"12/7",w:"一",h:"o",wx:["🌧️",30,24,75,"好走的鞋、輕便雨衣、防蚊液"],ev:[
+["09:00","food","亞坤早餐","料理：南洋早餐\n招牌：咖椰吐司套餐、半熟蛋、南洋咖啡\n預算：每人 S$6～10\n訂位：不需要","Ya Kun Kaya Toast Orchard",0,"🚇 10:00 出發｜紅線 NSL 往北：Orchard → Khatib（約 25 分）→ 🚌 Mandai 接駁車（約 20 分）｜步行共約 10 分"],
+["11:30","sight","新加坡動物園","預計停留 3 小時。紅毛猩猩區、園內接駁車。","Singapore Zoo",1,"🚌 接駁車 → Khatib → 🚇 NSL 至 Newton → 藍線 DTL 至 Little India｜約 60～70 分"],
+["16:00","shop","小印度","推薦：香料、香氛、手作飾品、慕達發中心零食\n退稅：認明 Tax Free 標誌，帶護照\n營業：多數約 10:00～21:00","Little India Singapore",0,"🚇 藍線 DTL：Little India → Downtown（約 15 分）＋步行 5 分"],
+["18:00","food","老巴剎 晚餐","料理：熟食中心、沙嗲\n招牌：沙嗲（沙嗲街約 19:00 起）\n預算：每人 S$12～25\n訂位：不需要","Lau Pa Sat",1,"🚇 Telok Ayer → Chinatown（DTL）→ Clarke Quay（紫線 NEL），約 15 分；或 Grab 約 8 分"],
+["20:00","sight","克拉碼頭夜遊","預計停留 1.5 小時。河岸散步，可搭遊船。","Clarke Quay",0]],
+rain:{"11:30":["11:30","sight","雨備：新加坡國家博物館","室內，預計停留 2.5 小時。小雨仍可照原計畫去動物園。","National Museum of Singapore",0,"🚇 Bras Basah → Little India，約 15 分（含步行 5 分）"]}},
+{d:"12/8",w:"二",h:"o",wx:["⛅",31,25,50,"舒適衣物，薄外套放隨身包（回台氣溫較低）"],ev:[
+["10:00","move","退房","檢查護照、充電器、保險箱。","voco Orchard Singapore",0,"🚕 11:00 搭車｜voco → 樟宜機場 T2｜約 25～30 分"],
+["11:30","shop","樟宜機場逛逛拍照","推薦：斑蘭蛋糕、肉乾（肉類不可帶回台灣）、茶包\n退稅：託運物品要在報到前辦 eTRS\n營業：多數店家全天或到深夜\n星耀樟宜可由 T2 步行前往，13:00 前回到航廈","Jewel Changi Airport",0,"🚶 回 T2 約 10 分鐘，報到、安檢、登機"],
+["14:45","move","JX772 起飛回家","樟宜 T2 → 桃園 T2。","Changi Airport Terminal 2",0,"✈️ 飛行約 4 小時 40 分"],
+["19:25","move","抵達桃園機場","入境、領行李。","Taoyuan International Airport Terminal 2",0,"🚶 前往接送上車處"],
+["20:30","move","機場接送回家","平安到家！","桃園國際機場第二航廈",0]],rain:{}}];
+const TODO=["全家填寫 SG Arrival Card 電子入境卡（抵達前 3 天內）","確認護照效期 6 個月以上","下載 Grab、確認付款卡","開通漫遊或 eSIM","購買旅平險","確認接送時間 04:30"];
+const PACK=["護照","機票／訂房確認信","信用卡與新幣現金","行動電源（隨身，不可託運）","萬用轉接頭（英式三孔）","雨傘／雨衣","防曬乳、防蚊液","泳衣、海灘鞋","常備藥品","空水瓶"];
+/* ===== 資料區結束 ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={done:{},lists:{todo:TODO.map(t=>({t})),pack:PACK.map(t=>({t}))},cost:[],rate:24.5};
+try{Object.assign(S,JSON.parse(localStorage.getItem("pipi26")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("pipi26",JSON.stringify(S))}catch(e){}};
+const at=(i,t)=>new Date(`2026-12-0${5+i}T${t}:00+08:00`);
+let tab="home",day=Math.max(0,Math.min(3,Math.floor((Date.now()-at(0,"00:00"))/864e5))),rain=false,list="todo";
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const mapBtn=(q,t="📍 地圖")=>`<a class="btn" href="${map(q)}" target="_blank" rel="noopener">${t}</a>`;
+const TABS=[["home","總覽",'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'],["day","每日行程",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["list","行前清單",'<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>'],["stay","住宿速查",'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>']];
+function countText(){const now=Date.now(),go=at(0,"08:25"),end=at(3,"20:30");
+ if(now<go){let s=Math.floor((go-now)/1000),d=Math.floor(s/86400);return `距離 JX771 起飛還有<b>${d?d+" 天 ":""}${Math.floor(s%86400/3600)} 時 ${Math.floor(s%3600/60)} 分 ${s%60} 秒</b>`+(now>=at(0,"00:00")?"今天出發！04:30 機場接送":"")}
+ if(now>end)return "<b>旅行圓滿結束</b>謝謝這趟美好回憶";
+ const n=Math.floor((now-at(0,"00:00"))/864e5);let next;DAYS.some((x,i)=>x.ev.some(e=>at(i,e[0])>now&&(next=[i,e])));
+ return `旅行進行中<b>第 ${n+1} 天／共 4 天</b>`+(next?`下一個：${DAYS[next[0]].d} ${next[1][0]} ${next[1][2]}`:"")}
+const back=`<button class="back" data-act="top">↑ 返回主選單</button>`;
+function total(i){return S.cost.filter(c=>i==null||c.d===i).reduce((a,c)=>a+c.v,0)}
+const money=v=>`S$ ${v.toFixed(2)}<br><span class="sub">約 NT$ ${Math.round(v*S.rate).toLocaleString()}</span>`;
+const V={
+home:()=>`<div class="card count" id="count" style="margin-top:0">${countText()}</div><h2>航班資訊</h2>`+FLIGHTS.map(f=>`<div class="card pass"><header><span>${f.dir}｜${f.date}</span><span>${f.no}</span></header><div class="body"><p>${f.al}</p><div class="route">${[f.a,null,f.b].map(p=>p?`<div><div class="big">${p[0]}</div><div>${p[1]}<br>${p[2]}</div><div class="big">${p[3]}</div></div>`:`<div aria-hidden="true">✈️</div>`).join("")}</div><div class="perf"></div><p>飛行時數 ${f.dur}</p></div></div>`).join("")+`<p class="sub">航廈與時間請以登機證及機場看板為準。</p>`,
+day:()=>{const x=DAYS[day],h=HOTELS[x.h],w=x.wx;
+ const ev=x.ev.map(e=>rain&&x.rain[e[0]]?x.rain[e[0]]:e);
+ return `<div class="days">${DAYS.map((d,i)=>`<button data-day="${i}" class="${i==day?"on":""}">第${i+1}天<b>${d.d}</b>週${d.w}</button>`).join("")}</div>
+ <div class="sticky"><div class="card"><details id="info"><summary>${w[0]} ${w[2]}–${w[1]}°C ☔${w[3]}%　🏨 詳情 <span class="tag demo">天氣範例</span></summary><p>穿搭：${w[4]}</p><p><b>${h.name}</b><br>${h.addr}<br>🚉 ${h.st}</p>${mapBtn(h.name,"Google 地圖")}</details></div></div>
+ <div class="seg"><button data-rain="0" class="${rain?"":"on"}">☀️ 晴天行程</button><button data-rain="1" class="${rain?"on":""}">🌧️ 雨天備案</button></div>
+ ${rain&&!Object.keys(x.rain).length?"<p>這天多在室內，行程照舊。</p>":""}<p class="sub">停留時間、預算、交通時間與雨備為建議範例。</p>
+ ${ev.map((e,i)=>{const k=day+e[0]+e[2],dn=S.done[k];return `<article class="card ev ${e[1]} ${dn?"done":""} pop" style="animation-delay:${i*70}ms"><div class="row"><span class="time">${e[0]}</span><span class="tag">${{sight:"景點",food:"美食",shop:"購物",move:"交通住宿"}[e[1]]}</span>${e[5]?'<span class="tag must">必去</span>':""}</div><h3>${e[2]}</h3><p style="white-space:pre-line">${e[3]}</p><div class="acts">${mapBtn(e[4])}<button data-done="${esc(k)}" aria-pressed="${!!dn}">${dn?"✓ 已完成":"標記完成"}</button></div></article>${e[6]&&i<ev.length-1?`<div class="way">${e[6]}</div>`:""}`}).join("")}
+ <h2>第 ${day+1} 天花費</h2><div class="card"><div class="row"><label for="rate">匯率 1 SGD =</label><input id="rate" type="number" step="0.1" min="0" inputmode="decimal" value="${S.rate}"><span>TWD</span></div><p class="sub">預設匯率為範例，請自行更新。</p>
+ <form id="cf" class="row"><input id="cn" type="text" placeholder="項目，例如晚餐" aria-label="項目"><input id="cv" type="number" step="0.01" min="0" inputmode="decimal" placeholder="S$" aria-label="新幣金額" required><button>新增</button></form>
+ ${S.cost.map((c,i)=>c.d===day?`<div class="item"><label>${esc(c.n)}</label><span>S$ ${c.v.toFixed(2)}</span><button data-delc="${i}" aria-label="刪除">✕</button></div>`:"").join("")}<p><b>本日合計 ${money(total(day))}</b></p></div>`},
+list:()=>{const L=S.lists[list],n=L.filter(i=>i.c).length,all=[...S.lists.todo,...S.lists.pack],m=all.filter(i=>i.c).length;
+ return `<div class="card"><b>整體準備進度 ${m}／${all.length}（${all.length?Math.round(m/all.length*100):0}%）</b><progress max="${all.length||1}" value="${m}"></progress></div><div class="seg"><button data-list="todo" class="${list=="todo"?"on":""}">行前待辦</button><button data-list="pack" class="${list=="pack"?"on":""}">行李準備</button></div>
+ <div class="card"><p>已完成 ${n}／${L.length} 項</p>${L.map((it,i)=>`<div class="item ${it.c?"done":""}"><label><input type="checkbox" data-chk="${i}" ${it.c?"checked":""}><span>${esc(it.t)}</span></label><button data-del="${i}" aria-label="移除 ${esc(it.t)}">✕</button></div>`).join("")}<form id="af" class="row" style="margin-top:10px"><input id="at" type="text" placeholder="新增項目" aria-label="新增項目" required><button>新增</button></form></div>
+ <div class="card"><b>電子入境卡</b><p>只用 ICA 官方網站或 MyICA App，免費。</p><a class="btn" href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">開啟官方入境卡</a></div>`},
+stay:()=>`<h2>住宿</h2>`+Object.values(HOTELS).map(h=>`<div class="card"><h3>${h.name}</h3><dl><dt>地址</dt><dd>${h.addr}</dd><dt>車站</dt><dd>${h.st}</dd><dt>步行</dt><dd>${h.walk}</dd><dt>入退房</dt><dd>${h.io}</dd><dt>訂房編號</dt><dd>${h.no}</dd></dl>${mapBtn(h.name,"在 Google 地圖開啟")}</div>`).join("")+
+ `<h2>緊急電話</h2><div class="card"><dl><dt>警察</dt><dd><a href="tel:999"><b>999</b></a></dd><dt>消防／救護</dt><dd><a href="tel:995"><b>995</b></a></dd><dt>非緊急救護</dt><dd>1777</dd></dl><p class="sub">以上為新加坡號碼。</p></div>
+ <h2>訂位與保險 <span class="tag demo">範例</span></h2><div class="card"><dl><dt>餐廳訂位</dt><dd>RSV-DEMO-123（範例）</dd><dt>保險公司</dt><dd>○○產險（範例）</dd><dt>保單號碼</dt><dd>INS-DEMO-456（範例）</dd><dt>海外急難專線</dt><dd>請填入保單上的號碼</dd></dl></div>
+ <h2>伴手禮與退稅</h2>`+[["烏節路 Orchard","TWG 茶葉、香氛、百貨美妝"],["牛車水 Chinatown","紀念品、茶葉、鳳梨酥"],["小印度 Little India","香料、手作飾品、零食"],["濱海灣 Marina Bay","設計選物、品牌精品"],["樟宜機場 Changi","斑蘭蛋糕、咖椰醬（液體限制，需託運或機場管制區購買）"]].map(s=>`<div class="card ev shop"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")+
+ `<div class="card"><b>退稅提醒</b><p>在參與退稅的同一店家消費滿 S$100（含 GST）可申請。購物時出示護照，離境時用 eTRS 機台辦理。要託運的商品，請在行李託運前辦理。肉乾等肉製品不可帶回台灣。</p></div>
+ <h2>4 天總支出</h2><div class="card">${DAYS.map((d,i)=>`<div class="item"><label>第 ${i+1} 天 ${d.d}</label><span>S$ ${total(i).toFixed(2)}</span></div>`).join("")}<p><b>合計 ${money(total())}</b></p></div>`};
+function render(){const open=$("#info")?.open;$("#nav").innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" class="${tab==t[0]?"on":""}" aria-current="${tab==t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join("");
+ $("#view").innerHTML=V[tab]()+back;if(open&&$("#info"))$("#info").open=true}
+function quiet(){$("#view").querySelectorAll(".pop").forEach(e=>e.classList.remove("pop"))}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.act){$("#nav").scrollIntoView({behavior:"smooth"});return}
+ if(d.tab){tab=d.tab;render()}else if(d.day){day=+d.day;render()}else if(d.rain){rain=d.rain=="1";render()}else if(d.list){list=d.list;render()}
+ else if(d.done){S.done[d.done]=!S.done[d.done];save();render();quiet()}
+ else if(d.del){S.lists[list].splice(+d.del,1);save();render()}else if(d.delc){S.cost.splice(+d.delc,1);save();render();quiet()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.chk){S.lists[list][t.dataset.chk].c=t.checked;save();render()}if(t.id=="rate"){S.rate=Math.max(0,+t.value||0);save();render();quiet()}});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="af"){const v=$("#at").value.trim();if(v){S.lists[list].push({t:v});save();render()}}
+ if(e.target.id=="cf"){const v=+$("#cv").value;if(v>0){S.cost.push({d:day,n:$("#cn").value.trim()||"未命名",v});save();render();quiet()}}});
+render();setInterval(()=>{const c=$("#count");if(c)c.innerHTML=countText()},1000);
+</script>
